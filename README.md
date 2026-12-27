@@ -55,9 +55,9 @@ The dataset spans several years of daily energy usage with time-based features:
 
 ### Files
 
-- [`df_train.csv`](https://github.com/Temela/Energy_Consumption_Prediction_Using_ML/blob/main/data/df_train.csv) – Training data (2006–2009)
-- [`df_test.csv`](https://github.com/Temela/Energy_Consumption_Prediction_Using_ML/blob/main/data/df_test.csv) – Test data (2010)
-- [`Power_Consumption_Prediction.ipynb`](https://github.com/Temela/Energy_Consumption_Prediction_Using_ML/blob/main/Power_Consumption_Prediction.ipynb) – Full implementation notebook
+- [`df_train.csv`](datasets/df_train.csv) – Training data (2006–2009)
+- [`df_test.csv`](datasets/df_test.csv) – Test data (2010)
+- [`Energy_Consumption_Prediction_Using_ML.ipynb`](notebook/Energy_Consumption_Prediction_Using_ML.ipynb) – Full implementation notebook
 
 ---
 
@@ -72,7 +72,7 @@ cd Energy_Consumption_Prediction_Using_ML
 pip install -r requirements.txt
 
 # Run the notebook
-jupyter notebook Power_Consumption_Prediction.ipynb
+jupyter notebook notebook/Energy_Consumption_Prediction_Using_ML.ipynb
 ```
 
 ---
@@ -83,11 +83,9 @@ jupyter notebook Power_Consumption_Prediction.ipynb
 - Verified data structure and types
 - Converted categorical features to numeric format
 - Checked for and handled missing values
-- Standardized numerical features
 
 ### 2. Model Training
 - Trained both Random Forest and XGBoost on 4 years of data
-- Performed hyperparameter tuning (manual and grid search)
 - Used RMSE for performance comparison
 
 ### 3. Trend Analysis
@@ -98,13 +96,13 @@ jupyter notebook Power_Consumption_Prediction.ipynb
 
 ## 📊 Results
 
-- **Best RMSE**: `435.02 kW` with Random Forest  
+- **Best RMSE**: `435.02 kW` with Random Forest (XGBoost: `437.63 kW`)  
 - **Prediction Error**: Acceptable, below target threshold  
 - **Trend Correlation**: Weak pattern alignment (Pearson r < 0.9)
 
-![Actual vs Predicted Consumption](https://github.com/Temela/Energy_Consumption_Prediction_Using_ML/blob/main/img/energy_result.png)
+![Actual vs Predicted Consumption](img/energy_result.png)
 
-> Despite good RMSE, the models struggled to replicate the real trend behaviour—suggesting missing external signals like weather or behavioral events.
+> Despite good RMSE, the models struggled to replicate the real trend, which suggests missing external signals like weather or behavioral events.
 
 
 ---
@@ -116,7 +114,7 @@ jupyter notebook Power_Consumption_Prediction.ipynb
 - **Limitations**: Forecasts should not be used as-is for critical infrastructure without expert review and contextual data.
 - **Bias Risks**: Since socioeconomic or geographical factors aren't present, the model may overlook underserved communities or infrastructure gaps.
 
-> Predictive modeling should be used to assist, not replace, informed human decisions—especially in critical systems like power distribution.
+> Predictive modeling should be used to assist, not replace, informed human decisions, especially in critical systems like power distribution.
 
 ---
 
@@ -133,11 +131,14 @@ jupyter notebook Power_Consumption_Prediction.ipynb
 ```
 📦 Energy_Consumption_Prediction_Using_ML/
 │
-├── data/
+├── datasets/
 │   ├── df_train.csv
 │   └── df_test.csv
 │
-├── Power_Consumption_Prediction.ipynb
+├── img/
+│   └── energy_result.png
+├── notebook/
+│   └── Energy_Consumption_Prediction_Using_ML.ipynb
 ├── README.md
 └── requirements.txt
 ```
@@ -146,7 +147,7 @@ jupyter notebook Power_Consumption_Prediction.ipynb
 
 ## 👤 Contributor
 
-**Fr. Nduka Anthony **  
+**Fr. Anthony Nduka, C.S.Sp.**  
 Graduate Assistant, Department of Computer Science  
 [GitHub Profile](https://github.com/Temela)
 
@@ -154,4 +155,4 @@ Graduate Assistant, Department of Computer Science
 
 ## 📄 License
 
-This project is licensed under the MIT License. See the [LICENSE](https://github.com/Temela/Energy_Consumption_Prediction_Using_ML/blob/main/LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
